@@ -1,24 +1,14 @@
 import { useState, useEffect } from "react";
 import { useLocation, Link } from "wouter";
 import { SanctumLoader } from "@/components/SanctumLoader";
-import { MovingCharacter } from "@/components/MovingCharacter";
 import { HobbyCard } from "@/components/HobbyCard";
 import { MovieCard } from "@/components/MovieCard";
 import { RiftRunner } from "@/components/RiftRunner";
-import { FloatingSticker } from "@/components/FloatingSticker";
-import { useParallax } from "@/hooks/useParallax";
 import { ArrowLeft } from "lucide-react";
-
-import luffyImg from "@assets/image_1778438583035.png";
-import spideyComicImg from "@assets/image_1778438621259.png";
-import spideyHeadphonesImg from "@assets/image_1778438639964.png";
-import spideyStampImg from "@assets/image_1778438668148.png";
-import gamingControllerImg from "@assets/image_1778438351304.png";
 
 export default function Sanctum() {
   const [, setLocation] = useLocation();
   const [isLoading, setIsLoading] = useState(true);
-  const scrollY = useParallax();
 
   useEffect(() => {
     const isAuth = sessionStorage.getItem("sanctum_auth") === "true";
@@ -36,89 +26,101 @@ export default function Sanctum() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white relative overflow-hidden">
-      <MovingCharacter />
+    <div className="min-h-screen bg-[#0A0A14] text-white relative overflow-hidden">
       
-      {/* Background Parallax Elements */}
-      <div className="fixed inset-0 bg-[radial-gradient(circle,rgba(230,57,70,0.15)_2px,transparent_2px)] bg-[size:16px_16px] pointer-events-none opacity-50 z-0" />
-      
-      <div 
-        className="fixed top-10 left-10 opacity-30 pointer-events-none transition-transform duration-75 ease-out z-0"
-        style={{ transform: `translateY(${scrollY * 0.2}px)` }}
-      >
-        <svg width="300" height="300" viewBox="0 0 100 100" stroke="#00D4FF" fill="none" strokeWidth="1">
-          <circle cx="50" cy="50" r="10" />
-          <circle cx="50" cy="50" r="20" />
-          <circle cx="50" cy="50" r="30" />
-          <circle cx="50" cy="50" r="40" />
-          <path d="M50 0 L50 100 M0 50 L100 50 M15 15 L85 85 M15 85 L85 15" />
-        </svg>
+      {/* Background Web Pattern */}
+      <div className="fixed inset-0 pointer-events-none z-0 opacity-20">
+        <div className="absolute top-0 left-0 w-[800px] h-[800px]">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#C0C0C0" strokeWidth="0.5">
+            <circle cx="0" cy="0" r="20" />
+            <circle cx="0" cy="0" r="40" />
+            <circle cx="0" cy="0" r="60" />
+            <circle cx="0" cy="0" r="80" />
+            <circle cx="0" cy="0" r="100" />
+            <path d="M0 0 L100 0" />
+            <path d="M0 0 L100 20" />
+            <path d="M0 0 L100 40" />
+            <path d="M0 0 L100 60" />
+            <path d="M0 0 L100 80" />
+            <path d="M0 0 L100 100" />
+            <path d="M0 0 L80 100" />
+            <path d="M0 0 L60 100" />
+            <path d="M0 0 L40 100" />
+            <path d="M0 0 L20 100" />
+            <path d="M0 0 L0 100" />
+          </svg>
+        </div>
       </div>
 
-      <FloatingSticker 
-        src={luffyImg} 
-        alt="Luffy" 
-        size={350} 
-        rotate={10} 
-        className="fixed right-[-50px] top-1/4 opacity-90 z-0"
-      />
-
       {/* Nav */}
-      <nav className="fixed top-0 w-full z-40 bg-black/80 backdrop-blur-md border-b-4 border-[#E63946] p-6">
+      <nav className="fixed top-0 w-full z-40 bg-[#0A0A14]/90 backdrop-blur-md border-b-4 border-[#E63946] p-6 flex justify-between items-center">
         <Link href="/" className="inline-flex items-center gap-2 text-white hover:text-[#FFE500] transition-colors font-sans font-black uppercase tracking-widest text-lg">
           <ArrowLeft size={24} strokeWidth={3} />
-          <span>Exit Sanctum</span>
+          <span>RETURN</span>
         </Link>
+        <span className="font-sans font-black text-[#E63946] tracking-widest uppercase text-xl">THE SANCTUM</span>
       </nav>
 
       {/* Hero */}
-      <section className="min-h-screen flex flex-col items-center justify-center pt-20 px-6 text-center relative z-10">
-        <div className="relative inline-block group">
-          <div className="absolute inset-0 bg-[radial-gradient(circle,black_2px,transparent_2px)] bg-[size:8px_8px] mix-blend-overlay opacity-50 z-10 pointer-events-none" />
-          <h1 className="font-serif text-6xl md:text-[10rem] font-black mb-6 leading-none tracking-tighter" style={{ textShadow: '8px 8px 0px #E63946, 16px 16px 0px #00D4FF' }}>
-            <span className="text-[#FFE500]">THE</span><br/>SANCTUM
+      <section className="min-h-screen flex flex-col items-center justify-center pt-32 px-6 text-center relative z-10">
+        <div className="relative border-4 border-black p-12 bg-gradient-to-b from-[#E63946] to-[#0A0A14] w-full max-w-5xl overflow-hidden shadow-[12px_12px_0px_#FFE500]">
+          {/* Action lines */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.4)_100%)] z-10" />
+          <div className="absolute inset-0 z-0">
+             <div className="w-[200%] h-[200%] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[repeating-conic-gradient(from_0deg,transparent_0deg_10deg,rgba(0,0,0,0.1)_10deg_20deg)] animate-[spin_60s_linear_infinite]" />
+          </div>
+
+          {/* Web Corners */}
+          <div className="absolute top-0 left-0 w-24 h-24 border-t-8 border-l-8 border-white/20 z-20" />
+          <div className="absolute top-0 right-0 w-24 h-24 border-t-8 border-r-8 border-white/20 z-20" />
+          <div className="absolute bottom-0 left-0 w-24 h-24 border-b-8 border-l-8 border-white/20 z-20" />
+          <div className="absolute bottom-0 right-0 w-24 h-24 border-b-8 border-r-8 border-white/20 z-20" />
+
+          {/* Top Banner */}
+          <div className="absolute top-0 left-0 w-full bg-black text-[#FFE500] flex justify-between px-4 py-1 border-b-4 border-black z-20 font-sans font-bold text-xs tracking-widest">
+            <span>#0001</span>
+            <span>COLLECTOR'S EDITION</span>
+          </div>
+
+          <h1 className="font-serif text-[10vw] md:text-[8rem] font-black mb-6 leading-none tracking-tighter relative z-20 mt-8" style={{ textShadow: '6px 6px 0px black' }}>
+            <span className="text-white">THE</span><br/><span className="text-[#E63946]">SANCTUM</span>
           </h1>
-        </div>
-        <p className="font-sans text-2xl md:text-3xl text-white font-bold tracking-[0.3em] mb-12 bg-black px-6 py-2 border-4 border-white inline-block uppercase shadow-[8px_8px_0px_#FF6B35]">
-          Sudharsan's Personal Universe
-        </p>
-        
-        <div className="h-10 mb-24 overflow-hidden bg-[#E63946] border-4 border-black px-8 py-2 shadow-[8px_8px_0px_#FFE500] transform -rotate-2">
-          <p className="font-sans font-black text-white text-xl uppercase animate-[typewriter_3s_steps(40,end)_infinite_alternate] whitespace-nowrap overflow-hidden">
-            MULTIVERSE EXPLORER BY NIGHT.
-          </p>
+          
+          <div className="inline-block bg-black px-8 py-3 border-4 border-white transform -rotate-2 relative z-20 shadow-[6px_6px_0px_black]">
+            <p className="font-sans font-black text-[#FFE500] text-xl uppercase animate-[typewriter_4s_steps(40,end)_infinite_alternate] whitespace-nowrap overflow-hidden">
+              Multiverse explorer by night.
+            </p>
+          </div>
         </div>
 
         {/* Category Nav Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl w-full">
-          <button onClick={() => scrollTo('hobbies')} className="bg-[#E63946] p-8 border-4 border-black hover:-translate-y-2 transition-transform text-left relative overflow-hidden group shadow-[8px_8px_0px_black] hover:shadow-[12px_12px_0px_black]">
-            <div className="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTAgMGwyMCAyME0yMCAwbC0yMCAyMCIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+')] bg-repeat" />
-            <h3 className="font-sans text-3xl font-black mb-2 text-white uppercase relative z-10" style={{ textShadow: '2px 2px 0px black' }}>Hobbies</h3>
-            <p className="text-white font-bold tracking-widest text-sm relative z-10 uppercase">The offline quests.</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl w-full mt-24">
+          <button onClick={() => scrollTo('hobbies')} className="bg-[#E63946] p-8 border-4 border-black hover:-translate-y-2 hover:rotate-1 transition-transform text-left relative overflow-hidden group shadow-[8px_8px_0px_black] hover:shadow-[12px_12px_0px_black]">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_50%,rgba(0,0,0,0.2)_100%)] mix-blend-overlay" />
+            <h3 className="font-sans text-3xl font-black mb-2 text-white uppercase relative z-10" style={{ textShadow: '2px 2px 0px black' }}>HOBBIES</h3>
+            <p className="text-white font-bold tracking-widest text-xl relative z-10 uppercase text-right mt-10">→</p>
           </button>
           
-          <button onClick={() => scrollTo('movies')} className="bg-gradient-to-br from-[#3b0066] to-[#E63946] p-8 border-4 border-black hover:-translate-y-2 transition-transform text-left relative overflow-hidden group shadow-[8px_8px_0px_black] hover:shadow-[12px_12px_0px_black]">
-            <div className="absolute top-0 bottom-0 left-2 w-6 flex flex-col justify-between py-2 border-r-4 border-black">
-              {[...Array(6)].map((_, i) => <div key={i} className="w-full h-4 bg-black" />)}
-            </div>
-            <div className="pl-10 relative z-10">
-              <h3 className="font-sans text-3xl font-black mb-2 text-white uppercase" style={{ textShadow: '2px 2px 0px black' }}>Movies</h3>
-              <p className="text-white font-bold tracking-widest text-sm uppercase">Visual inspiration.</p>
-            </div>
+          <button onClick={() => scrollTo('movies')} className="bg-[#003DA5] p-8 border-4 border-black hover:-translate-y-2 hover:-rotate-1 transition-transform text-left relative overflow-hidden group shadow-[8px_8px_0px_black] hover:shadow-[12px_12px_0px_black]">
+            <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,0.2)_2px,transparent_2px)] bg-[size:10px_10px] mix-blend-overlay" />
+            <h3 className="font-sans text-3xl font-black mb-2 text-white uppercase relative z-10" style={{ textShadow: '2px 2px 0px black' }}>MOVIES & SHOWS</h3>
+            <p className="text-[#FFE500] font-bold tracking-widest text-xl relative z-10 uppercase text-right mt-10">→</p>
           </button>
 
-          <button onClick={() => scrollTo('game')} className="bg-[#FFE500] p-8 border-4 border-black hover:-translate-y-2 transition-transform text-left relative overflow-hidden group shadow-[8px_8px_0px_black] hover:shadow-[12px_12px_0px_black]">
-            <div className="absolute right-[-20px] top-1/2 -translate-y-1/2 text-[100px] opacity-20 pointer-events-none text-black font-black italic">!</div>
-            <h3 className="font-sans text-3xl font-black mb-2 text-black uppercase">Rift Runner</h3>
-            <p className="text-black font-bold tracking-widest text-sm uppercase">Mini-game.</p>
+          <button onClick={() => scrollTo('game')} className="bg-[#FFE500] p-8 border-4 border-black hover:-translate-y-2 hover:rotate-1 transition-transform text-left relative overflow-hidden group shadow-[8px_8px_0px_black] hover:shadow-[12px_12px_0px_black]">
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_49%,rgba(0,0,0,0.1)_50%,transparent_51%),linear-gradient(0deg,transparent_49%,rgba(0,0,0,0.1)_50%,transparent_51%)] bg-[size:20px_20px]" />
+            <h3 className="font-sans text-3xl font-black mb-2 text-black uppercase relative z-10">RIFT RUNNER</h3>
+            <p className="text-[#E63946] font-bold tracking-widest text-xl relative z-10 uppercase text-right mt-10">→</p>
           </button>
         </div>
       </section>
 
       {/* Hobbies */}
-      <section id="hobbies" className="py-32 px-6 max-w-5xl mx-auto relative z-10 border-t-8 border-[#E63946] mt-20">
-        <h2 className="font-serif text-6xl md:text-8xl font-black mb-16 text-center text-white uppercase" style={{ textShadow: '6px 6px 0px #00D4FF' }}>Hobbies</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <section id="hobbies" className="py-32 px-6 max-w-5xl mx-auto relative z-10 mt-20">
+        <div className="border-b-8 border-[#E63946] mb-16 inline-block">
+          <h2 className="font-serif text-6xl md:text-8xl font-black text-white uppercase tracking-tighter">HOBBIES</h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <HobbyCard 
             title="Photography" 
             theme="spiderman" 
@@ -143,43 +145,31 @@ export default function Sanctum() {
       </section>
 
       {/* Movies */}
-      <section id="movies" className="py-32 px-6 max-w-6xl mx-auto relative z-10 border-t-8 border-[#00D4FF] mt-20">
-        <FloatingSticker 
-          src={spideyComicImg} 
-          alt="Spider-Man Comic" 
-          size={200} 
-          rotate={-15} 
-          className="absolute -top-24 right-10"
-        />
-        <h2 className="font-serif text-5xl md:text-7xl font-black mb-16 text-center text-white uppercase" style={{ textShadow: '6px 6px 0px #FF6B35' }}>Cinematic Influences</h2>
+      <section id="movies" className="py-32 px-6 max-w-6xl mx-auto relative z-10 mt-20">
+        <h2 className="font-serif text-5xl md:text-7xl font-black mb-16 text-center text-white uppercase tracking-tighter" style={{ textShadow: '4px 4px 0px #003DA5' }}>CINEMATIC UNIVERSE</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           <MovieCard title="Spider-Man: Into the Spider-Verse" quote="Anyone can wear the mask." theme="spiderverse" />
           <MovieCard title="Iron Man" quote="I am Iron Man." theme="ironman" />
           <MovieCard title="Naruto Shippuden" quote="I never go back on my word." theme="naruto" />
-          <MovieCard title="One Piece Film: Red" quote="I'm gonna be King of the Pirates!" theme="onepiece" />
+          <MovieCard title="One Piece" quote="I'm gonna be King of the Pirates!" theme="onepiece" />
           <MovieCard title="Game of Thrones" quote="When you play the game of thrones, you win or you die." theme="got" />
           <MovieCard title="God of War" quote="We must be better." theme="gow" />
         </div>
       </section>
 
       {/* Game */}
-      <section id="game" className="py-32 px-6 w-full relative z-10 flex flex-col items-center border-t-8 border-[#FFE500] mt-20 bg-[#FFE500]">
-        <FloatingSticker 
-          src={spideyHeadphonesImg} 
-          alt="Spider-Man Headphones" 
-          size={160} 
-          rotate={20} 
-          className="absolute -top-20 left-10"
-        />
-        <div className="text-center mb-12">
-          <h2 className="font-serif text-6xl md:text-8xl font-black mb-4 text-black uppercase" style={{ textShadow: '4px 4px 0px white' }}>Rift Runner</h2>
-          <p className="font-sans text-black font-black tracking-widest text-xl uppercase bg-white border-4 border-black px-6 py-2 inline-block shadow-[4px_4px_0px_black]">Across the multiverse. How far can you go?</p>
+      <section id="game" className="py-32 px-6 w-full relative z-10 flex flex-col items-center mt-20 bg-[#FFE500] border-t-8 border-black">
+        <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(0,0,0,0.1)_2px,transparent_2px)] bg-[size:10px_10px]" />
+        
+        <div className="text-center mb-16 relative z-10">
+          <h2 className="font-serif text-6xl md:text-[6rem] font-black mb-6 text-[#E63946] uppercase tracking-tighter" style={{ textShadow: '4px 4px 0px black' }}>RIFT RUNNER</h2>
+          <p className="font-sans text-black font-black tracking-widest text-xl uppercase bg-white border-4 border-black px-6 py-2 inline-block shadow-[6px_6px_0px_black]">Across the multiverse. How far can you go?</p>
         </div>
-        <div className="border-8 border-black shadow-[16px_16px_0px_black] bg-black p-2 max-w-4xl w-full">
+        
+        <div className="border-[12px] border-black shadow-[20px_20px_0px_black] bg-[#0A0A14] p-2 max-w-4xl w-full relative z-10 transform -rotate-1">
           <RiftRunner />
         </div>
       </section>
-
     </div>
   );
 }

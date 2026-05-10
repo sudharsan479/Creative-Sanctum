@@ -20,45 +20,43 @@ export function PasswordModal({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div 
-        className="bg-[#1a1a1a] p-8 rounded-lg border border-white/10 w-full max-w-sm"
-        onClick={e => e.stopPropagation()}
-      >
-        <h2 className="font-serif text-2xl mb-6 text-center tracking-widest text-foreground">ACCESS CODE</h2>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={`bg-[#0d0d0d] border ${error ? 'border-primary animate-shake' : 'border-white/20'} rounded px-4 py-3 text-center text-xl tracking-widest focus:outline-none focus:border-primary transition-colors`}
-            placeholder="••••"
-            autoFocus
-            data-testid="input-password"
-          />
-          {error && <p className="text-primary text-xs text-center font-bold tracking-widest">ACCESS DENIED</p>}
-          <button
-            type="submit"
-            className="bg-primary text-primary-foreground font-bold tracking-widest py-3 rounded hover:bg-primary/90 transition-colors"
-            data-testid="button-submit-password"
-          >
-            ENTER
-          </button>
-        </form>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4" onClick={onClose}>
+      <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(230,57,70,0.2)_2px,transparent_2px)] bg-[size:10px_10px] pointer-events-none" />
+      
+      <div className="bg-[#0A0A14] w-full max-w-sm relative border-4 border-black shadow-[12px_12px_0px_black] group" onClick={e => e.stopPropagation()}>
+        {/* Web corners */}
+        <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-white/30" />
+        <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-white/30" />
+        <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-white/30" />
+        <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-white/30" />
+
+        <div className="bg-[#E63946] border-b-4 border-black p-4 text-center">
+          <h2 className="font-sans font-black text-white text-xl tracking-widest uppercase">ACCESS REQUIRED</h2>
+        </div>
+        
+        <div className="p-8">
+          <h3 className="font-serif text-3xl mb-6 text-center text-[#E63946] font-bold">ACCESS CODE</h3>
+          <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={`bg-black border-4 ${error ? 'border-[#E63946] animate-[comicShake_0.2s_ease-in-out_2]' : 'border-white/20'} text-white text-center text-3xl tracking-[0.5em] p-4 focus:outline-none focus:border-[#E63946] font-mono w-full`}
+              placeholder="••••"
+              autoFocus
+              data-testid="input-password"
+            />
+            {error && <p className="text-[#E63946] text-center font-bold font-sans uppercase tracking-widest text-sm">ACCESS DENIED</p>}
+            <button
+              type="submit"
+              className="bg-[#E63946] text-white font-sans font-black text-xl uppercase tracking-widest py-4 border-4 border-black shadow-[6px_6px_0px_#FFE500] hover:-translate-y-1 transition-transform w-full"
+              data-testid="button-submit-password"
+            >
+              ENTER
+            </button>
+          </form>
+        </div>
       </div>
-      <style>{`
-        @keyframes shake {
-          0%, 100% { transform: translateX(0); }
-          25% { transform: translateX(-5px); }
-          75% { transform: translateX(5px); }
-        }
-        .animate-shake {
-          animation: shake 0.2s ease-in-out 0s 2;
-        }
-      `}</style>
     </div>
   );
 }

@@ -51,7 +51,7 @@ export function RiftRunner() {
 
     const spawnObstacle = () => {
       const type = Math.random() > 0.5 ? 'green' : (Math.random() > 0.5 ? 'brown' : 'darkred');
-      const colors = { green: '#4A5D23', brown: '#8B4513', darkred: '#8B0000' };
+      const colors = { green: '#00D4FF', brown: '#E63946', darkred: '#003DA5' };
       
       obstacles.push({
         x: canvas.width,
@@ -104,7 +104,7 @@ export function RiftRunner() {
 
       // Form switching
       player.formTimer++;
-      if (player.formTimer > 600) { // ~10 seconds
+      if (player.formTimer > 600) {
         player.form = forms[Math.floor(Math.random() * forms.length)];
         player.formTimer = 0;
       }
@@ -142,7 +142,6 @@ export function RiftRunner() {
         const orb = orbs[i];
         orb.x -= orb.speed;
 
-        // Collection
         const dx = (player.x + player.width/2) - orb.x;
         const dy = (player.y + player.height/2) - orb.y;
         const distance = Math.sqrt(dx * dx + dy * dy);
@@ -157,21 +156,22 @@ export function RiftRunner() {
     };
 
     const draw = () => {
-      ctx.fillStyle = '#0a0a0a';
+      ctx.fillStyle = '#0A0A14';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Background parallax lines
-      ctx.fillStyle = '#1a1a1a';
-      ctx.fillRect((frames * 0.5) % canvas.width - canvas.width, 100, canvas.width, 2);
-      ctx.fillRect((frames * 0.5) % canvas.width, 100, canvas.width, 2);
-      ctx.fillStyle = '#222';
-      ctx.fillRect((frames * 1.5) % canvas.width - canvas.width, 50, canvas.width, 1);
-      ctx.fillRect((frames * 1.5) % canvas.width, 50, canvas.width, 1);
+      // Parallax web lines
+      ctx.strokeStyle = 'rgba(192,192,192,0.1)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo((frames * 0.5) % canvas.width - canvas.width, 100);
+      ctx.lineTo(canvas.width, 100);
+      ctx.stroke();
 
       // Ground
-      ctx.fillStyle = '#222';
+      ctx.fillStyle = '#000000';
       ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
-      ctx.strokeStyle = '#444';
+      ctx.strokeStyle = '#E63946';
+      ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(0, groundY);
       ctx.lineTo(canvas.width, groundY);
@@ -181,37 +181,31 @@ export function RiftRunner() {
       obstacles.forEach(obs => {
         ctx.fillStyle = obs.color;
         ctx.fillRect(obs.x, obs.y, obs.width, obs.height);
+        ctx.strokeStyle = '#000';
+        ctx.strokeRect(obs.x, obs.y, obs.width, obs.height);
       });
 
       // Orbs
       orbs.forEach(orb => {
-        ctx.fillStyle = '#E63946';
+        ctx.fillStyle = '#FFE500';
         ctx.beginPath();
         ctx.arc(orb.x, orb.y, orb.radius, 0, Math.PI * 2);
         ctx.fill();
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = '#E63946';
-        ctx.shadowBlur = 0;
+        ctx.strokeStyle = '#000';
+        ctx.stroke();
       });
 
       // Player
       if (player.form === 'spiderman') {
         ctx.fillStyle = '#E63946';
-        // Trail
-        ctx.fillStyle = 'rgba(230,57,70,0.3)';
-        ctx.fillRect(player.x - 10, player.y, 10, player.height);
       } else if (player.form === 'ironman') {
-        ctx.fillStyle = '#FFD700';
-        ctx.fillStyle = 'rgba(255,215,0,0.3)';
-        ctx.fillRect(player.x - 15, player.y + player.height/2, 15, player.height/2);
+        ctx.fillStyle = '#FFE500';
       } else {
-        ctx.fillStyle = '#FF8C00';
-        ctx.fillStyle = 'rgba(255,140,0,0.3)';
-        ctx.fillRect(player.x - 20, player.y + 10, 20, 5);
+        ctx.fillStyle = '#FF6B35';
       }
-
-      ctx.fillStyle = player.form === 'spiderman' ? '#E63946' : player.form === 'ironman' ? '#FFD700' : '#FF8C00';
       ctx.fillRect(player.x, player.y, player.width, player.height);
+      ctx.strokeStyle = '#000';
+      ctx.strokeRect(player.x, player.y, player.width, player.height);
     };
 
     const loop = () => {
@@ -235,42 +229,39 @@ export function RiftRunner() {
   }, [isPlaying]);
 
   return (
-    <div className="w-full max-w-[800px] mx-auto bg-[#0a0a0a] rounded-xl overflow-hidden border border-white/10 relative" data-testid="rift-runner-game">
-      <div className="absolute top-4 left-4 flex justify-between w-[calc(100%-32px)] text-sm font-mono text-muted-foreground z-10 pointer-events-none">
-        <div>SCORE: {score}</div>
-        <div>HIGH: {highScore}</div>
+    <div className="w-full relative bg-[#0A0A14]" data-testid="rift-runner-game">
+      <div className="absolute top-4 left-4 flex justify-between w-[calc(100%-32px)] text-sm font-sans font-bold text-white z-10 pointer-events-none uppercase tracking-widest">
+        <div className="bg-black border-2 border-white px-2 py-1">SCORE: {score}</div>
+        <div className="bg-black border-2 border-white px-2 py-1">HIGH: {highScore}</div>
       </div>
       
       <canvas 
         ref={canvasRef} 
         width={800} 
         height={300} 
-        className="w-full block bg-[#0a0a0a] cursor-pointer"
+        className="w-full block bg-[#0A0A14] cursor-pointer"
       />
 
       {!isPlaying && (
-        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center">
+        <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center">
           {isGameOver ? (
             <>
-              <h3 className="font-serif text-3xl text-primary font-bold tracking-widest mb-2">GAME OVER</h3>
-              <p className="text-white mb-6 font-mono">SCORE: {score}</p>
+              <h3 className="font-serif text-4xl text-[#E63946] font-black uppercase mb-2 text-center" style={{ textShadow: '2px 2px 0px black' }}>GAME OVER</h3>
+              <p className="text-white mb-6 font-sans font-bold text-xl uppercase tracking-widest">SCORE: {score}</p>
               <button 
                 onClick={() => { setIsGameOver(false); setScore(0); setIsPlaying(true); }}
-                className="px-6 py-2 bg-primary text-white font-bold tracking-widest rounded hover:bg-primary/90 transition-colors"
+                className="px-6 py-3 bg-[#FFE500] text-black font-sans font-black tracking-widest uppercase border-4 border-black shadow-[4px_4px_0px_#E63946] hover:-translate-y-1 transition-transform"
               >
                 PLAY AGAIN
               </button>
             </>
           ) : (
-            <>
-              <p className="font-serif text-2xl text-white mb-4 tracking-widest">RIFT RUNNER</p>
-              <button 
-                onClick={() => setIsPlaying(true)}
-                className="px-6 py-2 bg-white text-black font-bold tracking-widest rounded hover:bg-white/90 transition-colors animate-pulse"
-              >
-                PRESS SPACE OR CLICK TO RUN
-              </button>
-            </>
+            <button 
+              onClick={() => setIsPlaying(true)}
+              className="px-6 py-3 bg-white text-black font-sans font-black tracking-widest uppercase border-4 border-black shadow-[4px_4px_0px_#E63946] hover:-translate-y-1 transition-transform"
+            >
+              CLICK TO RUN
+            </button>
           )}
         </div>
       )}

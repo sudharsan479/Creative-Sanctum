@@ -17,42 +17,42 @@ export function Navbar() {
   return (
     <>
       <nav className="fixed top-0 w-full z-40" data-testid="navbar">
-        <div className="bg-[#0D0D0D]/85 backdrop-blur-md border-b border-white/10 shadow-lg">
+        <div className="bg-[#0A0A0A]/80 backdrop-blur-md">
           <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <Link href="/" className="font-serif text-5xl font-black text-[#E63946] relative group" data-testid="link-home">
-              S
-              <span className="absolute -top-1 -right-4 text-[#FFE500] text-sm animate-spin [animation-duration:3s]" style={{ animation: 'twinkle 2s infinite alternate' }}>✦</span>
+            <Link href="/" className="font-serif text-4xl font-black text-white" data-testid="link-home">
+              S.
             </Link>
             
-            <div className="flex items-center gap-8">
+            <div className="flex items-center gap-6">
               <button 
                 onClick={() => scrollTo("projects")}
-                className="text-sm font-bold text-white hover:text-[#FFE500] transition-colors uppercase tracking-widest"
+                className="font-sans font-bold text-white hover:text-[#E63946] transition-colors uppercase tracking-widest text-sm"
                 data-testid="link-work"
               >
-                Work
+                WORK
               </button>
+              <span className="text-[#E63946] text-xs">✦</span>
               <button 
                 onClick={() => scrollTo("contact")}
-                className="text-sm font-bold text-white hover:text-[#00D4FF] transition-colors uppercase tracking-widest"
+                className="font-sans font-bold text-white hover:text-[#00D4FF] transition-colors uppercase tracking-widest text-sm"
                 data-testid="link-contact"
               >
-                Contact
+                CONTACT
               </button>
               
               <button 
                 onClick={() => setIsModalOpen(true)}
-                className="ml-4 opacity-50 hover:opacity-100 hover:text-[#FF6B35] transition-all transform hover:rotate-90"
+                className="ml-4 opacity-25 hover:opacity-60 transition-opacity"
                 data-testid="button-sanctum-access"
               >
-                <Settings size={20} />
+                <Settings size={20} className="text-white" />
               </button>
             </div>
           </div>
         </div>
         
         <MarqueeStrip 
-          text={["GRAPHIC DESIGNER", "VISUAL STORYTELLER", "CANVA", "FIGMA", "FRAMER", "BLENDER", "GOOGLE ADS", "META ADS"]}
+          text={["GRAPHIC DESIGNER", "VISUAL STORYTELLER", "FIGMA", "FRAMER", "BLENDER", "CANVA", "GOOGLE ADS", "META ADS"]}
           bgColor="#E63946"
           textColor="white"
         />
