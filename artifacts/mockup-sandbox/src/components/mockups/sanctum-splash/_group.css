@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&display=swap');
+
+.comic-bg {
+  background-color: #000;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.halftone-red {
+  background-color: #e53e3e;
+  background-image: radial-gradient(#000 15%, transparent 16%),
+                    radial-gradient(#000 15%, transparent 16%);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+.halftone-blue {
+  background-color: #3182ce;
+  background-image: radial-gradient(#000 15%, transparent 16%),
+                    radial-gradient(#000 15%, transparent 16%);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+.halftone-yellow {
+  background-color: #ecc94b;
+  background-image: radial-gradient(#000 15%, transparent 16%),
+                    radial-gradient(#000 15%, transparent 16%);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+.halftone-green {
+  background-color: #38a169;
+  background-image: radial-gradient(#000 15%, transparent 16%),
+                    radial-gradient(#000 15%, transparent 16%);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+.panel {
+  border: 4px solid #000;
+  box-shadow: 8px 8px 0px #000;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  background: white;
+}
+
+.panel:hover {
+  transform: scale(1.05);
+  z-index: 10;
+}
+
+.panel-title {
+  font-family: 'Bangers', cursive;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 4px 4px 0 #000;
+}
+
+.speech-bubble {
+  position: absolute;
+  background: #fff;
+  border: 4px solid #000;
+  border-radius: 50%;
+  padding: 10px 20px;
+  font-family: 'Bangers', cursive;
+  font-size: 24px;
+  z-index: 20;
+  box-shadow: 4px 4px 0 #000;
+  text-align: center;
+  transform: rotate(-10deg);
+}
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 20px;
+  border-width: 20px 0 0 20px;
+  border-style: solid;
+  border-color: #fff transparent transparent transparent;
+}
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -25px;
+  left: 17px;
+  border-width: 25px 0 0 25px;
+  border-style: solid;
+  border-color: #000 transparent transparent transparent;
+  z-index: -1;
+}
+
+.action-lines {
+  position: absolute;
+  inset: -50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 10deg,
+    rgba(255, 255, 255, 0.2) 10deg 20deg
+  );
+  animation: rotate 20s linear infinite;
+  pointer-events: none;
+}
+@keyframes rotate {
+  100% { transform: rotate(360deg); }
+}

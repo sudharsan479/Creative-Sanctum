@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&display=swap');
+
+.bugle-container {
+  font-family: 'Playfair Display', serif;
+  background-color: #F5F0EB;
+  color: #111;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.bugle-container::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: radial-gradient(#000 1px, transparent 1px);
+  background-size: 6px 6px;
+  opacity: 0.04;
+  z-index: 50;
+}
+
+.newspaper-divider {
+  border-bottom: 3px solid #111;
+  border-top: 1px solid #111;
+  height: 8px;
+  margin: 1rem 0;
+}
+
+.masthead {
+  font-size: clamp(3rem, 12vw, 7rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.dropcap::first-letter {
+  font-size: 3.8em;
+  float: left;
+  line-height: 0.8;
+  padding-right: 0.1em;
+  padding-top: 0.1em;
+  font-weight: 900;
+}
+
+.photo-box {
+  border: 2px solid #111;
+  padding: 4px;
+  background: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.photo-inner {
+  background: #eae5df;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-caption {
+  font-size: 0.85rem;
+  font-style: italic;
+  padding: 4px;
+  border-bottom: 1px solid #111;
+}
+
+.silhouette {
+  width: 100px;
+  height: 100px;
+  background-color: #111;
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}
+
+.fold-line {
+  position: absolute;
+  top: 45vh;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(0,0,0,0.15) 10%, rgba(0,0,0,0.15) 90%, transparent);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.classifieds {
+  border: 2px solid #111;
+  padding: 1rem;
+}
+
+.classified-item {
+  border-bottom: 1px dashed #111;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.classified-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
