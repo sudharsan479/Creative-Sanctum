@@ -1,3 +1,6 @@
+import spideyStampImg from "@assets/image_1778438668148.png";
+import gamingControllerImg from "@assets/image_1778438351304.png";
+
 type HobbyProps = {
   title: string;
   theme: 'spiderman' | 'minecraft' | 'onepiece' | 'naruto';
@@ -9,57 +12,75 @@ export function HobbyCard({ title, theme, description }: HobbyProps) {
     switch (theme) {
       case 'spiderman':
         return {
-          wrapper: "border-primary/30 bg-[#110505] hover:border-primary",
-          bg: <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(230,57,70,0.1)_0%,transparent_70%)]" />,
+          wrapper: "border-[#E63946] bg-[#0a0a0a]",
+          shadow: "shadow-[8px_8px_0_#E63946]",
+          bg: <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(230,57,70,0.4)_2px,transparent_2px)] bg-[size:10px_10px] opacity-30 mix-blend-overlay" />,
           decor: (
-            <>
-              <div className="absolute top-0 right-0 w-16 h-16 opacity-20 pointer-events-none">
-                <svg viewBox="0 0 100 100" stroke="var(--primary)" strokeWidth="2" fill="none">
-                  <path d="M0,0 L100,100 M20,0 L100,80 M40,0 L100,60 M60,0 L100,40 M80,0 L100,20" />
-                  <path d="M100,0 L0,100 M100,20 L20,100 M100,40 L40,100 M100,60 L60,100 M100,80 L80,100" />
-                </svg>
-              </div>
-            </>
+            <div className="absolute top-0 right-0 w-32 h-32 opacity-50 pointer-events-none">
+              <svg viewBox="0 0 100 100" stroke="#E63946" strokeWidth="4" fill="none">
+                <path d="M0,0 L100,100 M20,0 L100,80 M40,0 L100,60 M60,0 L100,40 M80,0 L100,20" />
+                <path d="M100,0 L0,100 M100,20 L20,100 M100,40 L40,100 M100,60 L60,100 M100,80 L80,100" />
+              </svg>
+            </div>
           ),
-          headerFont: "font-sans font-black uppercase tracking-tighter text-white"
+          extraSticker: (
+            <img 
+              src={spideyStampImg} 
+              alt="Spider-Man Stamp" 
+              className="absolute -top-6 -right-6 w-24 h-24 object-contain rounded-full border-4 border-black shadow-[4px_4px_0_black]"
+              style={{ transform: 'rotate(15deg)' }}
+            />
+          ),
+          headerColor: "text-[#E63946]"
         };
       case 'minecraft':
         return {
-          wrapper: "border-[#4A5D23]/40 bg-[#1a1c14] hover:border-[#4A5D23]",
-          bg: <div className="absolute inset-0" style={{ backgroundImage: 'linear-gradient(45deg, rgba(74,93,35,0.05) 25%, transparent 25%, transparent 75%, rgba(74,93,35,0.05) 75%, rgba(74,93,35,0.05)), linear-gradient(45deg, rgba(74,93,35,0.05) 25%, transparent 25%, transparent 75%, rgba(74,93,35,0.05) 75%, rgba(74,93,35,0.05))', backgroundSize: '20px 20px', backgroundPosition: '0 0, 10px 10px' }} />,
-          decor: <div className="absolute top-4 right-4 w-4 h-4 bg-[#769b3b] shadow-[4px_0_0_#5d7a2f,0_4px_0_#3e521f]" />,
-          headerFont: "font-mono font-bold text-white tracking-widest"
+          wrapper: "border-[#A8FF3E] bg-[#1a1a1a]",
+          shadow: "shadow-[8px_8px_0_#A8FF3E]",
+          bg: <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSJyZ2JhKDE2OCwyNTUsNjIsMC4xKSIvPjxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiBmaWxsPSJyZ2JhKDE2OCwyNTUsNjIsMC4xKSIvPjwvc3ZnPg==')] bg-repeat" />,
+          decor: <div className="absolute top-6 right-6 w-8 h-8 bg-[#A8FF3E] border-4 border-black shadow-[4px_4px_0_black]" />,
+          extraSticker: (
+            <img 
+              src={gamingControllerImg} 
+              alt="Gaming Controller" 
+              className="absolute -bottom-6 -right-6 w-32 h-32 object-contain"
+              style={{ transform: 'rotate(-10deg)', filter: 'drop-shadow(4px 4px 0px black)' }}
+            />
+          ),
+          headerColor: "text-[#A8FF3E]"
         };
       case 'onepiece':
         return {
-          wrapper: "border-[#4A90E2]/30 bg-[#0a1520] hover:border-[#4A90E2]",
+          wrapper: "border-[#00D4FF] bg-[#0a0a0a]",
+          shadow: "shadow-[8px_8px_0_#00D4FF]",
           bg: (
-            <div className="absolute inset-0 opacity-10">
-              <div className="absolute top-0 bottom-0 left-1/3 w-[1px] bg-[#4A90E2]" />
-              <div className="absolute top-0 bottom-0 left-2/3 w-[1px] bg-[#4A90E2]" />
-              <div className="absolute left-0 right-0 top-1/2 h-[1px] bg-[#4A90E2]" />
+            <div className="absolute inset-0 opacity-20">
+              <div className="absolute top-0 bottom-0 left-1/3 w-2 bg-[#00D4FF]" />
+              <div className="absolute top-0 bottom-0 left-2/3 w-2 bg-[#00D4FF]" />
+              <div className="absolute left-0 right-0 top-1/2 h-2 bg-[#00D4FF]" />
             </div>
           ),
           decor: (
-            <div className="absolute top-4 right-4 w-8 h-8 rounded-full border-2 border-[#4A90E2]/40 flex items-center justify-center">
-              <div className="w-1 h-full bg-[#4A90E2]/40 absolute" />
-              <div className="h-1 w-full bg-[#4A90E2]/40 absolute" />
+            <div className="absolute top-6 right-6 w-12 h-12 rounded-full border-4 border-[#00D4FF] bg-black flex items-center justify-center shadow-[4px_4px_0_black]">
+              <div className="w-2 h-full bg-[#00D4FF] absolute" />
+              <div className="h-2 w-full bg-[#00D4FF] absolute" />
             </div>
           ),
-          headerFont: "font-serif font-bold text-[#E63946] italic"
+          headerColor: "text-[#00D4FF]"
         };
       case 'naruto':
         return {
-          wrapper: "border-[#FF8C00]/30 bg-[#1a1205] hover:border-[#FF8C00]",
-          bg: <div className="absolute inset-0 bg-[#FF8C00]/5" />,
+          wrapper: "border-[#FF6B35] bg-[#1a1a1a]",
+          shadow: "shadow-[8px_8px_0_#FF6B35]",
+          bg: <div className="absolute inset-0 bg-[#FF6B35] opacity-10" />,
           decor: (
-            <div className="absolute top-4 right-4 w-10 h-10 opacity-30">
-              <svg viewBox="0 0 100 100" stroke="#FF8C00" strokeWidth="6" fill="none">
+            <div className="absolute top-6 right-6 w-16 h-16 opacity-80">
+              <svg viewBox="0 0 100 100" stroke="#FF6B35" strokeWidth="8" fill="none">
                 <path d="M50,20 C80,20 80,80 50,80 C20,80 20,40 50,40 C70,40 70,60 50,60 C40,60 40,50 50,50" />
               </svg>
             </div>
           ),
-          headerFont: "font-serif text-white tracking-wide"
+          headerColor: "text-[#FF6B35]"
         };
     }
   };
@@ -67,12 +88,13 @@ export function HobbyCard({ title, theme, description }: HobbyProps) {
   const style = getThemeStyles();
 
   return (
-    <div className={`relative p-8 rounded-xl border transition-all duration-300 overflow-hidden group ${style.wrapper}`} data-testid={`hobby-card-${theme}`}>
+    <div className={`relative p-10 border-4 transition-all duration-300 overflow-hidden group ${style.wrapper} ${style.shadow} hover:-translate-y-2 hover:rotate-1 bg-white`} data-testid={`hobby-card-${theme}`}>
+      <div className="absolute inset-0 bg-black mix-blend-multiply" />
       {style.bg}
       {style.decor}
       <div className="relative z-10">
-        <h3 className={`text-2xl mb-3 transition-transform duration-300 group-hover:translate-x-2 ${style.headerFont}`}>{title}</h3>
-        <p className="text-muted-foreground font-sans leading-relaxed text-sm">{description}</p>
+        <h3 className={`font-serif text-4xl font-black mb-4 uppercase transition-transform duration-300 group-hover:translate-x-2 ${style.headerColor}`} style={{ textShadow: '2px 2px 0px black' }}>{title}</h3>
+        <p className="text-white font-sans font-bold leading-relaxed text-lg tracking-wide bg-black/50 p-2 inline-block border-l-4 border-white">{description}</p>
       </div>
     </div>
   );

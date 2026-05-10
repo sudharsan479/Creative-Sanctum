@@ -3,98 +3,142 @@ import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 type SkillProps = {
   title: string;
+  description?: string;
   type: 'canva' | 'figma' | 'framer' | 'blender' | 'google-ads' | 'meta-ads';
 };
 
-export function SkillCard({ title, type }: SkillProps) {
+export function SkillCard({ title, description, type }: SkillProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isVisible = useScrollReveal(ref);
 
-  const getCssArt = () => {
+  const getTheme = () => {
     switch (type) {
       case 'canva':
-        return (
-          <div className="relative w-16 h-16 mx-auto mb-6">
-            <div className="absolute inset-0 bg-pink-500 rounded transform -rotate-12 opacity-80" />
-            <div className="absolute inset-0 bg-purple-500 rounded transform rotate-6 opacity-80" />
-            <div className="absolute inset-0 bg-yellow-500 rounded transform rotate-12 opacity-80" />
-            <div className="absolute inset-0 border-2 border-white/20 bg-[#1a1a1a]/50 backdrop-blur-sm rounded flex items-center justify-center font-serif text-2xl font-bold">C</div>
-          </div>
-        );
-      case 'figma':
-        return (
-          <div className="relative w-16 h-16 mx-auto mb-6 flex flex-col items-center justify-center gap-1">
-            <div className="flex gap-1">
-              <div className="w-5 h-5 rounded-tl-full rounded-bl-full bg-[#f24e1e] opacity-80" />
-              <div className="w-5 h-5 rounded-full bg-[#ff7262] opacity-80" />
-            </div>
-            <div className="flex gap-1">
-              <div className="w-5 h-5 rounded-tl-full rounded-bl-full bg-[#a259ff] opacity-80" />
-              <div className="w-5 h-5 rounded-full bg-[#1abcfe] opacity-80" />
-            </div>
-            <div className="flex gap-1">
-              <div className="w-5 h-5 rounded-tl-full rounded-bl-full rounded-br-full bg-[#0acf83] opacity-80" />
-              <div className="w-5 h-5" />
-            </div>
-          </div>
-        );
-      case 'framer':
-        return (
-          <div className="relative w-16 h-16 mx-auto mb-6 flex items-center justify-center overflow-hidden bg-black/50 rounded-lg border border-white/10">
-            <div className="absolute inset-[-50%] bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.1)_50%,transparent_75%)] animate-[spin_3s_linear_infinite]" />
-            <div className="w-0 h-0 border-t-[10px] border-t-transparent border-l-[15px] border-l-primary border-b-[10px] border-b-transparent ml-1 z-10" />
-          </div>
-        );
-      case 'blender':
-        return (
-          <div className="relative w-16 h-16 mx-auto mb-6 flex items-center justify-center">
-            <div className="absolute w-14 h-14 rounded-full border border-white/20" />
-            <div className="absolute w-14 h-4 rounded-[100%] border border-white/20 transform rotate-45" />
-            <div className="absolute w-14 h-4 rounded-[100%] border border-white/20 transform -rotate-45" />
-            <div className="w-2 h-2 bg-primary rounded-full shadow-[0_0_10px_rgba(230,57,70,0.8)] z-10" />
-          </div>
-        );
-      case 'google-ads':
-        return (
-          <div className="relative w-16 h-16 mx-auto mb-6 flex items-end justify-center gap-1.5 pb-2">
-            <div className="w-2.5 h-6 bg-primary/40 rounded-t-sm" />
-            <div className="w-2.5 h-10 bg-primary/60 rounded-t-sm" />
-            <div className="w-2.5 h-4 bg-primary/30 rounded-t-sm" />
-            <div className="w-2.5 h-12 bg-primary/90 rounded-t-sm" />
-            <div className="absolute top-0 right-0 w-4 h-4 rounded-full border-2 border-primary/50 flex items-center justify-center">
-              <div className="w-1 h-1 bg-primary rounded-full" />
-            </div>
-          </div>
-        );
-      case 'meta-ads':
-        return (
-          <div className="relative w-16 h-16 mx-auto mb-6 bg-white/5 rounded p-2 flex flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 rounded-full bg-white/20" />
-              <div className="flex-1 space-y-1">
-                <div className="h-1 bg-white/20 rounded w-full" />
-                <div className="h-1 bg-white/10 rounded w-2/3" />
+        return {
+          bg: 'bg-gradient-to-br from-[#FF6B35] to-[#FF2D7E]',
+          glow: 'rgba(255,107,53,0.5)',
+          titleColor: 'text-white',
+          art: (
+            <div className="relative w-full h-32 mb-8 flex items-center justify-center">
+              <div className="absolute w-24 h-24 bg-[#00D4FF] transform -rotate-12 border-4 border-white translate-x-4 shadow-lg mix-blend-screen" />
+              <div className="absolute w-24 h-24 bg-[#FFE500] transform rotate-12 border-4 border-white -translate-x-4 shadow-lg mix-blend-screen" />
+              <div className="absolute w-20 h-20 bg-white transform -rotate-3 border-4 border-black flex items-center justify-center shadow-[4px_4px_0px_black] z-10">
+                <span className="font-serif text-5xl font-black text-black">C</span>
               </div>
             </div>
-            <div className="flex-1 bg-white/10 rounded-sm" />
-            <div className="flex items-center justify-between px-1">
-              <div className="w-2 h-2 rounded-full bg-primary/60" />
-              <div className="w-2 h-2 rounded bg-white/20" />
-              <div className="w-2 h-2 rounded-full bg-white/20" />
+          )
+        };
+      case 'figma':
+        return {
+          bg: 'bg-[#1a1a1a]',
+          glow: 'rgba(26,188,254,0.5)',
+          titleColor: 'text-[#0acf83]',
+          art: (
+            <div className="relative w-full h-32 mb-8 flex items-center justify-center">
+              <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,0.1)_2px,transparent_2px)] bg-[size:10px_10px]" />
+              <div className="relative flex flex-col items-center justify-center gap-2 z-10 transform scale-150 drop-shadow-xl">
+                <div className="flex gap-2">
+                  <div className="w-8 h-8 rounded-tl-full rounded-bl-full bg-[#f24e1e] border-2 border-black" />
+                  <div className="w-8 h-8 rounded-full bg-[#ff7262] border-2 border-black" />
+                </div>
+                <div className="flex gap-2">
+                  <div className="w-8 h-8 rounded-tl-full rounded-bl-full bg-[#a259ff] border-2 border-black" />
+                  <div className="w-8 h-8 rounded-full bg-[#1abcfe] border-2 border-black" />
+                </div>
+                <div className="flex gap-2">
+                  <div className="w-8 h-8 rounded-tl-full rounded-bl-full rounded-br-full bg-[#0acf83] border-2 border-black" />
+                  <div className="w-8 h-8" />
+                </div>
+              </div>
             </div>
-          </div>
-        );
+          )
+        };
+      case 'framer':
+        return {
+          bg: 'bg-gradient-to-br from-[#3b0066] to-[#0D0D0D]',
+          glow: 'rgba(0,212,255,0.5)',
+          titleColor: 'text-white',
+          art: (
+            <div className="relative w-full h-32 mb-8 flex items-center justify-center overflow-hidden border-4 border-black bg-black">
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-[150%] h-1 bg-[#00D4FF] absolute transform rotate-45 opacity-50 blur-[2px]" />
+                <div className="w-[150%] h-1 bg-[#FF2D7E] absolute transform -rotate-45 opacity-50 blur-[2px]" />
+                <div className="w-[150%] h-1 bg-[#FFE500] absolute transform rotate-90 opacity-50 blur-[2px]" />
+              </div>
+              <div className="w-0 h-0 border-t-[20px] border-t-transparent border-l-[30px] border-l-[#00D4FF] border-b-[20px] border-b-transparent ml-2 z-10 drop-shadow-[0_0_10px_#00D4FF]" />
+            </div>
+          )
+        };
+      case 'blender':
+        return {
+          bg: 'bg-[#0D0D0D]',
+          glow: 'rgba(255,107,53,0.5)',
+          titleColor: 'text-[#FF6B35]',
+          art: (
+            <div className="relative w-full h-32 mb-8 flex items-center justify-center group-hover:animate-spin">
+              <div className="absolute w-24 h-24 rounded-full border-4 border-[#FF6B35] shadow-[0_0_15px_#FF6B35]" />
+              <div className="absolute w-24 h-8 rounded-[100%] border-4 border-[#FF6B35] transform rotate-45" />
+              <div className="absolute w-24 h-8 rounded-[100%] border-4 border-[#FF6B35] transform -rotate-45" />
+              <div className="w-6 h-6 bg-[#00D4FF] rounded-full border-4 border-black z-10" />
+            </div>
+          )
+        };
+      case 'google-ads':
+        return {
+          bg: 'bg-[#1a1a1a]',
+          glow: 'rgba(255,229,0,0.5)',
+          titleColor: 'text-white',
+          art: (
+            <div className="relative w-full h-32 mb-8 flex items-end justify-center gap-3 pb-2 border-b-4 border-white">
+              <div className="w-6 h-12 bg-[#E63946] border-2 border-black rounded-t-sm shadow-[2px_2px_0_white]" />
+              <div className="w-6 h-20 bg-[#FFE500] border-2 border-black rounded-t-sm shadow-[2px_2px_0_white]" />
+              <div className="w-6 h-10 bg-[#00D4FF] border-2 border-black rounded-t-sm shadow-[2px_2px_0_white]" />
+              <div className="w-6 h-24 bg-[#A8FF3E] border-2 border-black rounded-t-sm shadow-[2px_2px_0_white]" />
+            </div>
+          )
+        };
+      case 'meta-ads':
+        return {
+          bg: 'bg-gradient-to-br from-[#0037a5] to-[#1a1a1a]',
+          glow: 'rgba(0,212,255,0.5)',
+          titleColor: 'text-[#00D4FF]',
+          art: (
+            <div className="relative w-full h-32 mb-8 bg-white border-4 border-black p-3 flex flex-col gap-3 shadow-[8px_8px_0_#00D4FF]">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-full bg-blue-600 border-2 border-black" />
+                <div className="flex-1 space-y-2">
+                  <div className="h-2 bg-gray-300 rounded w-full" />
+                  <div className="h-2 bg-gray-200 rounded w-2/3" />
+                </div>
+              </div>
+              <div className="flex-1 bg-gray-100 rounded-sm border-2 border-black overflow-hidden flex items-center justify-center bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZGRkIj48L3JlY3Q+CjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNkZGQiPjwvcmVjdD4KPC9zdmc+')]">
+                <span className="text-2xl animate-bounce">👍</span>
+                <span className="text-2xl animate-bounce" style={{ animationDelay: '0.2s' }}>❤️</span>
+              </div>
+            </div>
+          )
+        };
     }
   };
+
+  const theme = getTheme();
 
   return (
     <div 
       ref={ref}
-      className={`bg-[#1a1a1a] rounded-lg p-8 border border-white/5 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(230,57,70,0.15)] text-center reveal ${isVisible ? 'visible' : ''}`}
+      className={`${theme.bg} rounded-xl p-8 border-4 border-black transition-all duration-300 hover:-translate-y-3 hover:rotate-1 group reveal ${isVisible ? 'visible' : ''}`}
+      style={{ boxShadow: `8px 8px 0px black` }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.boxShadow = `12px 12px 0px ${theme.glow.replace('0.5', '1')}`;
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.boxShadow = `8px 8px 0px black`;
+      }}
       data-testid={`skill-card-${type}`}
     >
-      {getCssArt()}
-      <h3 className="font-serif text-xl tracking-wide text-foreground">{title}</h3>
+      {theme.art}
+      <h3 className={`font-serif text-3xl font-black mb-2 uppercase ${theme.titleColor} group-hover:scale-105 transition-transform`}>{title}</h3>
+      {description && <p className="font-sans text-white font-medium text-sm border-t-2 border-white/20 pt-4 mt-2 tracking-wide">{description}</p>}
     </div>
   );
 }
