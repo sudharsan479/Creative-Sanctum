@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+.microfiche-container {
+  --machine-bg: #2a3020;
+  --machine-panel: #1e2215;
+  --machine-border: #15180f;
+  --screen-bg: #071207;
+  --phosphor: #39FF14;
+  --phosphor-dim: rgba(57, 255, 20, 0.4);
+  --phosphor-glow: rgba(57, 255, 20, 0.8);
+  font-family: 'Space Mono', monospace;
+  background-color: var(--machine-bg);
+}
+
+.microfiche-screen {
+  background-color: var(--screen-bg);
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.9);
+}
+
+.microfiche-screen::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 10;
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+}
+
+.microfiche-screen::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: radial-gradient(circle, rgba(0,0,0,0) 50%, rgba(0,0,0,0.8) 100%);
+  z-index: 11;
+  pointer-events: none;
+}
+
+.phosphor-text {
+  color: var(--phosphor);
+  text-shadow: 0 0 5px var(--phosphor-dim), 0 0 10px var(--phosphor-dim);
+}
+
+.phosphor-glow {
+  box-shadow: 0 0 10px var(--phosphor-dim), inset 0 0 10px var(--phosphor-dim);
+  border-color: var(--phosphor);
+}
+
+@keyframes flicker {
+  0% { opacity: 0.95; }
+  5% { opacity: 0.85; }
+  10% { opacity: 0.95; }
+  15% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+.screen-content {
+  animation: flicker 4s infinite;
+}
+
+.transition-fade-enter {
+  opacity: 0;
+  transform: translateX(10px);
+}
+.transition-fade-enter-active {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 300ms, transform 300ms;
+}
+.transition-fade-exit {
+  opacity: 1;
+  transform: translateX(0);
+}
+.transition-fade-exit-active {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.machine-button {
+  box-shadow: 2px 4px 0 var(--machine-border);
+  transition: all 0.1s;
+}
+
+.machine-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--machine-border);
+}
+
+.machine-button:disabled {
+  opacity: 0.5;
+  transform: none;
+  box-shadow: 2px 4px 0 var(--machine-border);
+  cursor: not-allowed;
+}
+
+/* Noise overlay */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 12;
+}
