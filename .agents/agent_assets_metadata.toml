@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "rCHRn4opqS7Gc8YjR5aM1"
+uri = "file://sudharsan-portfolio.tar.gz"
+type = "unspecified"
+title = "Sudharsan Portfolio — Full Source"
