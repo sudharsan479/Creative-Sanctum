@@ -3,9 +3,9 @@ type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 export const modules: ModuleMap = {
   "./components/mockups/bugle-v1/BreakingNews.tsx": () => import("../components/mockups/bugle-v1/BreakingNews.tsx"),
   "./components/mockups/bugle-v2/OpinionPage.tsx": () => import("../components/mockups/bugle-v2/OpinionPage.tsx"),
-  "./components/mockups/bugle-v3/Microfiche.tsx": () => import("../components/mockups/bugle-v3/Microfiche.tsx"),
   "./components/mockups/bugle-v4/ClassifiedsOnly.tsx": () => import("../components/mockups/bugle-v4/ClassifiedsOnly.tsx"),
   "./components/mockups/sanctum-bugle/DailyBugle.tsx": () => import("../components/mockups/sanctum-bugle/DailyBugle.tsx"),
+  "./components/mockups/bugle-v3/Microfiche.tsx": () => import("../components/mockups/bugle-v3/Microfiche.tsx"),
   "./components/mockups/sanctum-control/ControlRoom.tsx": () => import("../components/mockups/sanctum-control/ControlRoom.tsx"),
   "./components/mockups/sanctum-splash/SplashPage.tsx": () => import("../components/mockups/sanctum-splash/SplashPage.tsx")
 };
